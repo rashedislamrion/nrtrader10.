@@ -75,6 +75,34 @@ export default function SpinWheel({
   const currentRotationRef = useRef<number>(0);
   const animFrameRef = useRef<number | null>(null);
 
+  // Keep wheel slices synced on mount / tab visibility if not actively spinning
+  useEffect(() => {
+    let cancelled = false;
+    const refreshParticipants = async () => {
+      if (isSpinning) return;
+      try {
+        const res = await fetch("/api/participants", { cache: "no-store" });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as {
+          sliceNames?: string[];
+          totalParticipants?: number;
+        };
+        if (Array.isArray(data.sliceNames)) {
+          setSliceNames(data.sliceNames);
+        }
+        if (typeof data.totalParticipants === "number") {
+          setTotalParticipants(data.totalParticipants);
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+    refreshParticipants();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Measure available width for crisp responsive Retina canvas (290px–440px)
   useEffect(() => {
     const updateSize = () => {

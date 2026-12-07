@@ -14,6 +14,7 @@ import type {
   Participant,
   PublicSettings,
   SpinHistoryEntry,
+  StorageMode,
 } from "./types";
 
 const DATA_DIR =
@@ -133,12 +134,30 @@ interface RedisConfig {
 }
 
 function getRedisConfig(): RedisConfig | null {
-  const url =
-    process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  const url = (
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    process.env.UPSTASH_KV_REST_API_URL ||
+    process.env.REDIS_REST_API_URL ||
+    ""
+  ).trim();
+  const token = (
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN ||
+    process.env.UPSTASH_KV_REST_API_TOKEN ||
+    process.env.REDIS_REST_API_TOKEN ||
+    ""
+  ).trim();
   if (!url || !token) return null;
+  if (!url.startsWith("https://") && !url.startsWith("http://")) return null;
   return { url: url.replace(/\/+$/, ""), token };
+}
+
+export function getStorageMode(): StorageMode {
+  if (getSupabaseClient()) return "supabase";
+  if (getRedisConfig()) return "redis";
+  if (process.env.VERCEL === "1") return "ephemeral-tmp";
+  return "local-file";
 }
 
 async function redisCommand<T = unknown>(

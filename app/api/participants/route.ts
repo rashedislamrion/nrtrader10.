@@ -45,7 +45,7 @@ export async function POST(request: Request) {
         sliceNames: wheel.sliceNames,
         totalParticipants: wheel.totalParticipants,
       },
-      { status: 201 }
+      { status: 201, headers: { "Cache-Control": "no-store, max-age=0" } }
     );
   } catch (error) {
     console.error("POST /api/participants failed:", error);

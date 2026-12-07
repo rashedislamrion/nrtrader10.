@@ -1,3 +1,9 @@
+export type StorageMode =
+  | "supabase"
+  | "redis"
+  | "ephemeral-tmp"
+  | "local-file";
+
 export interface AppSettings {
   spinnerEnabled: boolean;
   allowPublicEntry: boolean;
@@ -6,6 +12,10 @@ export interface AppSettings {
   autoRedirectEnabled: boolean;
   autoRedirectDelay: number;
   telegramUrl: string;
+}
+
+export interface AdminSettingsResponse extends AppSettings {
+  storageMode: StorageMode;
 }
 
 export interface PublicSettings {

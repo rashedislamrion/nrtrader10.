@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Brain,
@@ -58,17 +58,63 @@ export default function LandingClient({
   initialSlices,
   initialTotalParticipants,
 }: LandingClientProps) {
+  const [liveSettings, setLiveSettings] = useState<PublicSettings>(settings);
+
   useEffect(() => {
-    if (!settings.autoRedirectEnabled) return;
-    const delayMs = Math.max(1, settings.autoRedirectDelay) * 1000;
+    setLiveSettings(settings);
+  }, [settings]);
+
+  const syncSettings = useCallback(async () => {
+    try {
+      const res = await fetch("/api/settings", { cache: "no-store" });
+      if (!res.ok) return;
+      const fresh = (await res.json()) as Partial<PublicSettings>;
+      if (typeof fresh.spinnerEnabled === "boolean") {
+        setLiveSettings((prev) => ({
+          spinnerEnabled: fresh.spinnerEnabled ?? prev.spinnerEnabled,
+          allowPublicEntry: fresh.allowPublicEntry ?? prev.allowPublicEntry,
+          autoRedirectEnabled:
+            fresh.autoRedirectEnabled ?? prev.autoRedirectEnabled,
+          autoRedirectDelay: fresh.autoRedirectDelay ?? prev.autoRedirectDelay,
+          telegramUrl: fresh.telegramUrl ?? prev.telegramUrl,
+        }));
+      }
+    } catch {
+      // Ignore transient network errors; keep current SSR settings
+    }
+  }, []);
+
+  useEffect(() => {
+    syncSettings();
+
+    const onPageShow = () => {
+      syncSettings();
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        syncSettings();
+      }
+    };
+
+    window.addEventListener("pageshow", onPageShow);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [syncSettings]);
+
+  useEffect(() => {
+    if (!liveSettings.autoRedirectEnabled) return;
+    const delayMs = Math.max(1, liveSettings.autoRedirectDelay) * 1000;
     const timer = window.setTimeout(() => {
-      window.location.assign(settings.telegramUrl);
+      window.location.assign(liveSettings.telegramUrl);
     }, delayMs);
     return () => window.clearTimeout(timer);
   }, [
-    settings.autoRedirectEnabled,
-    settings.autoRedirectDelay,
-    settings.telegramUrl,
+    liveSettings.autoRedirectEnabled,
+    liveSettings.autoRedirectDelay,
+    liveSettings.telegramUrl,
   ]);
 
   return (
@@ -154,7 +200,7 @@ export default function LandingClient({
           {/* Primary CTA Button */}
           <div className="mt-7 flex flex-col items-center">
             <a
-              href={settings.telegramUrl}
+              href={liveSettings.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EC4899] px-7 py-3.5 text-base font-bold text-[#0B0713] shadow-[0_14px_38px_-10px_rgba(245,158,11,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.98] sm:px-9 sm:text-lg"
@@ -174,11 +220,11 @@ export default function LandingClient({
         </header>
 
         {/* Admin-Controlled Spin-the-Wheel (Completely hidden when spinnerEnabled is OFF) */}
-        {settings.spinnerEnabled && (
+        {liveSettings.spinnerEnabled && (
           <SpinWheel
             initialSlices={initialSlices}
             initialTotalParticipants={initialTotalParticipants}
-            allowPublicEntry={settings.allowPublicEntry}
+            allowPublicEntry={liveSettings.allowPublicEntry}
           />
         )}
 

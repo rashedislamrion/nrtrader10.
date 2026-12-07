@@ -3,10 +3,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import {
+  AlertTriangle,
   Check,
   ChevronLeft,
   ChevronRight,
   Crown,
+  Database,
   ExternalLink,
   History,
   LogOut,
@@ -22,9 +24,11 @@ import {
 } from "lucide-react";
 import AdminLogin from "./AdminLogin";
 import type {
+  AdminSettingsResponse,
   AppSettings,
   PaginatedParticipants,
   SpinHistoryEntry,
+  StorageMode,
 } from "@/lib/types";
 
 interface AdminDashboardProps {
@@ -86,6 +90,7 @@ export default function AdminDashboard({
 
   // Settings state
   const [settings, setSettings] = useState<AppSettings | null>(null);
+  const [storageMode, setStorageMode] = useState<StorageMode | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
 
   // Winner selection state
@@ -147,8 +152,9 @@ export default function AdminDashboard({
         return;
       }
       if (sRes.ok) {
-        const sData = (await sRes.json()) as AppSettings;
+        const sData = (await sRes.json()) as AdminSettingsResponse;
         setSettings(sData);
+        setStorageMode(sData.storageMode ?? null);
         setWinnerInput(sData.selectedWinner || "");
         setTelegramDraft(sData.telegramUrl);
       }
@@ -232,12 +238,13 @@ export default function AdminDashboard({
         setAuthenticated(false);
         return;
       }
-      const data = (await res.json()) as AppSettings;
+      const data = (await res.json()) as AdminSettingsResponse;
       if (!res.ok) {
         showToast("error", "Could not save settings.");
         return;
       }
       setSettings(data);
+      if (data.storageMode) setStorageMode(data.storageMode);
       setWinnerInput(data.selectedWinner || "");
       setTelegramDraft(data.telegramUrl);
       fetchParticipants(page, debouncedSearch);
@@ -421,6 +428,28 @@ export default function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2">
+            {storageMode && (
+              <span
+                className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold sm:inline-flex ${
+                  storageMode === "redis" || storageMode === "supabase"
+                    ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-300"
+                    : storageMode === "ephemeral-tmp"
+                    ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
+                    : "border-white/15 bg-white/5 text-slate-300"
+                }`}
+              >
+                <Database className="h-3 w-3" />
+                <span>
+                  {storageMode === "redis"
+                    ? "Storage: Upstash Redis (Live)"
+                    : storageMode === "supabase"
+                    ? "Storage: Supabase (Live)"
+                    : storageMode === "ephemeral-tmp"
+                    ? "Storage: Ephemeral /tmp"
+                    : "Storage: Local File"}
+                </span>
+              </span>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -467,6 +496,57 @@ export default function AdminDashboard({
       )}
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        {/* Ephemeral /tmp Storage Warning (Admin-only) */}
+        {storageMode === "ephemeral-tmp" && (
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100"
+          >
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+            <div>
+              <div className="font-bold text-amber-300">
+                Temporary /tmp Storage Active — Changes Won&apos;t Sync Across
+                Visitors
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-amber-200/85">
+                Vercel is currently running on ephemeral serverless{" "}
+                <code className="rounded bg-black/30 px-1 py-0.5">/tmp</code>{" "}
+                storage. To sync Spinner ON/OFF, Selected Winner, Telegram
+                Auto-Redirect, and Participants across all visitors and mobile
+                devices, connect <strong>Upstash Redis</strong> (or{" "}
+                <strong>Supabase</strong>) in your Vercel Project Storage /
+                Environment Variables and redeploy.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Storage Status Pill */}
+        {storageMode && (
+          <div className="flex sm:hidden">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold ${
+                storageMode === "redis" || storageMode === "supabase"
+                  ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-300"
+                  : storageMode === "ephemeral-tmp"
+                  ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
+                  : "border-white/15 bg-white/5 text-slate-300"
+              }`}
+            >
+              <Database className="h-3.5 w-3.5" />
+              <span>
+                {storageMode === "redis"
+                  ? "Storage: Upstash Redis (Live)"
+                  : storageMode === "supabase"
+                  ? "Storage: Supabase (Live)"
+                  : storageMode === "ephemeral-tmp"
+                  ? "Storage: Ephemeral /tmp"
+                  : "Storage: Local File"}
+              </span>
+            </span>
+          </div>
+        )}
+
         {loading && !settings ? (
           <div className="rounded-3xl border border-white/10 bg-[#140E22] p-10 text-center text-sm text-slate-400">
             Loading admin controls...
