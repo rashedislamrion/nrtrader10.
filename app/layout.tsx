@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     title: "nrtrader10 — অন্ধভাবে নয়, লজিক দিয়ে ট্রেড শিখুন",
     description:
       "অন্ধভাবে কপি না করে শিখুন এবং নিজে ট্রেড করে দীর্ঘমেয়াদী প্রফিটেবল ট্রেডার হন। প্রতিদিন ফ্রি সিগন্যাল ও চার্ট অ্যানালাইসিস আপডেট পেতে যুক্ত থাকুন।",
-    images: ["/logo.png"],
+    images: ["/banner.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "nrtrader10 — অন্ধভাবে নয়, লজিক দিয়ে ট্রেড শিখুন",
     description:
       "অন্ধভাবে কপি না করে শিখুন এবং নিজে ট্রেড করে দীর্ঘমেয়াদী প্রফিটেবল ট্রেডার হন।",
-    images: ["/logo.png"],
+    images: ["/banner.jpg"],
   },
 };
 
@@ -39,7 +39,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0B0713",
+  themeColor: "#07090E",
 };
 
 export default function RootLayout({
@@ -50,9 +50,9 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      className={`${hindSiliguri.variable} overflow-x-clip bg-[#0B0713]`}
+      className={`${hindSiliguri.variable} overflow-x-clip bg-[#07090E]`}
     >
-      <body className="min-h-screen overflow-x-clip bg-[#0B0713] font-sans text-white antialiased selection:bg-amber-500/30 selection:text-amber-200">
+      <body className="min-h-screen overflow-x-clip bg-[#07090E] font-sans text-white antialiased selection:bg-amber-500/30 selection:text-amber-200">
         {children}
       </body>
     </html>

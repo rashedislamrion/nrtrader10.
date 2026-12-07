@@ -39,8 +39,8 @@ export default function AdminLogin({ onSuccess }: AdminLoginProps) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B0713] px-4 py-10 text-white">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#140E22] p-6 shadow-[0_25px_80px_-20px_rgba(245,158,11,0.22)] sm:p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#07090E] px-4 py-10 text-white">
+      <div className="w-full max-w-md rounded-3xl border border-white/[0.08] bg-[#101521] p-6 shadow-[0_25px_80px_-20px_rgba(245,158,11,0.18)] sm:p-8">
         <div className="mx-auto h-14 w-14 overflow-hidden rounded-2xl ring-1 ring-amber-400/40 shadow-[0_0_25px_rgba(245,158,11,0.2)]">
           <Image
             src="/logo.png"
@@ -75,7 +75,7 @@ export default function AdminLogin({ onSuccess }: AdminLoginProps) {
               placeholder="Enter admin password"
               autoComplete="current-password"
               required
-              className="mt-2 min-h-[48px] w-full rounded-xl border border-white/15 bg-[#0B0713] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+              className="mt-2 min-h-[48px] w-full rounded-xl border border-white/15 bg-[#07090E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
             />
           </div>
 
@@ -88,7 +88,7 @@ export default function AdminLogin({ onSuccess }: AdminLoginProps) {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EC4899] px-6 py-3 text-sm font-bold text-[#0B0713] shadow-[0_10px_28px_-8px_rgba(245,158,11,0.55)] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FACC15] via-[#F59E0B] to-[#D97706] px-6 py-3 text-sm font-bold text-[#07090E] shadow-[0_10px_28px_-8px_rgba(245,158,11,0.45)] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span>{loading ? "Signing in..." : "Sign In"}</span>
             <ArrowRight className="h-4 w-4" />

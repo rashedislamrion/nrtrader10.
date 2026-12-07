@@ -55,7 +55,7 @@ function ToggleSwitch({
       aria-checked={checked}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0B0713]/75 px-4 py-3.5 text-left transition hover:border-amber-500/30 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#07090E]/75 px-4 py-3.5 text-left transition hover:border-amber-400/35 disabled:cursor-not-allowed disabled:opacity-60"
     >
       <div className="min-w-0">
         <div className="text-sm font-semibold text-white">{label}</div>
@@ -65,7 +65,7 @@ function ToggleSwitch({
       </div>
       <div
         className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
-          checked ? "bg-gradient-to-r from-[#F59E0B] to-[#EC4899]" : "bg-white/15"
+          checked ? "bg-gradient-to-r from-[#FACC15] to-[#D97706]" : "bg-white/15"
         }`}
       >
         <span
@@ -403,9 +403,9 @@ export default function AdminDashboard({
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#0B0713] text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#07090E] text-white">
       {/* Top Sticky Bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0713]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#07090E]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 overflow-hidden rounded-xl ring-1 ring-amber-400/40">
@@ -484,7 +484,7 @@ export default function AdminDashboard({
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed right-4 bottom-4 z-50 max-w-sm rounded-2xl border border-white/15 bg-[#1A122B] px-4 py-3 text-sm font-medium shadow-2xl">
+        <div className="fixed right-4 bottom-4 z-50 max-w-sm rounded-2xl border border-white/15 bg-[#101521] px-4 py-3 text-sm font-medium shadow-2xl">
           <span
             className={
               toast.type === "success" ? "text-emerald-400" : "text-rose-400"
@@ -548,7 +548,7 @@ export default function AdminDashboard({
         )}
 
         {loading && !settings ? (
-          <div className="rounded-3xl border border-white/10 bg-[#140E22] p-10 text-center text-sm text-slate-400">
+          <div className="rounded-3xl border border-white/[0.08] bg-[#101521] p-10 text-center text-sm text-slate-400">
             Loading admin controls...
           </div>
         ) : (
@@ -557,7 +557,7 @@ export default function AdminDashboard({
               {/* Top 3 Control Cards Grid */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
                 {/* 1. Spinner Controls */}
-                <section className="rounded-3xl border border-white/10 bg-[#140E22] p-5 sm:p-6">
+                <section className="rounded-3xl border border-white/[0.08] bg-[#101521] p-5 sm:p-6">
                   <div className="flex items-center gap-2.5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
                       <Settings2 className="h-4 w-4" />
@@ -612,7 +612,7 @@ export default function AdminDashboard({
                 </section>
 
                 {/* 2. Winner Selection Control */}
-                <section className="rounded-3xl border border-amber-500/25 bg-[#140E22] p-5 sm:p-6">
+                <section className="rounded-3xl border border-amber-400/25 bg-[#101521] p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
@@ -630,7 +630,7 @@ export default function AdminDashboard({
                   </div>
 
                   {/* Active Winner Status Badge */}
-                  <div className="mt-4 rounded-2xl border border-white/10 bg-[#0B0713]/85 px-4 py-3">
+                  <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#07090E]/85 px-4 py-3">
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                       Current Mode
                     </div>
@@ -672,12 +672,12 @@ export default function AdminDashboard({
                         value={winnerInput}
                         onChange={(e) => setWinnerInput(e.target.value)}
                         placeholder="Type winner name..."
-                        className="min-h-[42px] flex-1 rounded-xl border border-white/15 bg-[#0B0713] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none"
+                        className="min-h-[42px] flex-1 rounded-xl border border-white/15 bg-[#07090E] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none"
                       />
                       <button
                         type="submit"
                         disabled={savingSettings || !winnerInput.trim()}
-                        className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EC4899] px-4 text-xs font-bold text-[#0B0713] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#D97706] px-4 text-xs font-bold text-[#07090E] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Check className="h-3.5 w-3.5" />
                         <span>Set</span>
@@ -697,11 +697,11 @@ export default function AdminDashboard({
                         value={winnerDropdownQuery}
                         onChange={(e) => setWinnerDropdownQuery(e.target.value)}
                         placeholder="Search participants to pick..."
-                        className="min-h-[38px] w-full rounded-xl border border-white/10 bg-[#0B0713]/80 py-1.5 pr-3 pl-8 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
+                        className="min-h-[38px] w-full rounded-xl border border-white/10 bg-[#07090E]/80 py-1.5 pr-3 pl-8 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
                       />
                     </div>
                     {winnerMatches.length > 0 && (
-                      <div className="mt-2 flex max-h-28 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-white/10 bg-[#0B0713]/70 p-2">
+                      <div className="mt-2 flex max-h-28 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-white/10 bg-[#07090E]/70 p-2">
                         {winnerMatches.map((name) => {
                           const isSelected =
                             settings.selectedWinner?.toLowerCase() ===
@@ -716,7 +716,7 @@ export default function AdminDashboard({
                               }}
                               className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                                 isSelected
-                                  ? "bg-amber-400 text-[#0B0713] font-bold"
+                                  ? "bg-amber-400 text-[#07090E] font-bold"
                                   : "border border-white/10 bg-white/5 text-slate-200 hover:border-amber-400/40 hover:bg-amber-500/15"
                               }`}
                             >
@@ -752,7 +752,7 @@ export default function AdminDashboard({
                 </section>
 
                 {/* 3. Telegram Auto-Redirect Controls */}
-                <section className="rounded-3xl border border-white/10 bg-[#140E22] p-5 sm:p-6">
+                <section className="rounded-3xl border border-white/[0.08] bg-[#101521] p-5 sm:p-6">
                   <div className="flex items-center gap-2.5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
                       <Send className="h-4 w-4" />
@@ -807,8 +807,8 @@ export default function AdminDashboard({
                               }
                               className={`min-h-[40px] cursor-pointer rounded-xl text-sm font-semibold transition ${
                                 active
-                                  ? "bg-gradient-to-r from-[#F59E0B] to-[#EC4899] text-[#0B0713] font-bold"
-                                  : "border border-white/10 bg-[#0B0713]/80 text-slate-300 hover:border-amber-400/40"
+                                  ? "bg-gradient-to-r from-[#FACC15] to-[#D97706] text-[#07090E] font-bold"
+                                  : "border border-white/10 bg-[#07090E]/80 text-slate-300 hover:border-amber-400/40"
                               }`}
                             >
                               {sec}s
@@ -838,7 +838,7 @@ export default function AdminDashboard({
                           onChange={(e) => setTelegramDraft(e.target.value)}
                           placeholder="https://t.me/traderrapit1"
                           required
-                          className="min-h-[42px] flex-1 rounded-xl border border-white/15 bg-[#0B0713] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none sm:text-sm"
+                          className="min-h-[42px] flex-1 rounded-xl border border-white/15 bg-[#07090E] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none sm:text-sm"
                         />
                         <button
                           type="submit"
@@ -856,7 +856,7 @@ export default function AdminDashboard({
               {/* 4. Participants Manager & Spin History */}
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {/* Participants Manager (2/3 width on desktop) */}
-                <section className="rounded-3xl border border-white/10 bg-[#140E22] p-5 sm:p-6 lg:col-span-2">
+                <section className="rounded-3xl border border-white/[0.08] bg-[#101521] p-5 sm:p-6 lg:col-span-2">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
@@ -888,11 +888,11 @@ export default function AdminDashboard({
                       onChange={(e) => setSingleName(e.target.value)}
                       placeholder="Add single participant name..."
                       maxLength={60}
-                      className="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-[#0B0713] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none"
+                      className="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-[#07090E] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EC4899] px-5 text-sm font-bold text-[#0B0713] transition hover:brightness-110"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#D97706] px-5 text-sm font-bold text-[#07090E] transition hover:brightness-110"
                     >
                       <Plus className="h-4 w-4" />
                       <span>Add Name</span>
@@ -900,7 +900,7 @@ export default function AdminDashboard({
                   </form>
 
                   {/* Bulk Paste + File Upload */}
-                  <div className="mt-4 rounded-2xl border border-white/10 bg-[#0B0713]/65 p-4">
+                  <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#07090E]/65 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-slate-300">
                         Bulk Paste (one per line) or Upload .txt / .csv
@@ -922,7 +922,7 @@ export default function AdminDashboard({
                       value={bulkText}
                       onChange={(e) => setBulkText(e.target.value)}
                       placeholder={"Rahim Uddin\nKarim Ahmed\nNusrat Jahan\n..."}
-                      className="mt-2.5 w-full rounded-xl border border-white/10 bg-[#0B0713] p-3 text-sm text-white placeholder:text-slate-600 focus:border-amber-400/70 focus:outline-none"
+                      className="mt-2.5 w-full rounded-xl border border-white/10 bg-[#07090E] p-3 text-sm text-white placeholder:text-slate-600 focus:border-amber-400/70 focus:outline-none"
                     />
 
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -979,11 +979,11 @@ export default function AdminDashboard({
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search participants..."
-                        className="min-h-[42px] w-full rounded-xl border border-white/15 bg-[#0B0713] py-2 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none"
+                        className="min-h-[42px] w-full rounded-xl border border-white/15 bg-[#07090E] py-2 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none"
                       />
                     </div>
 
-                    <div className="mt-3 max-h-[380px] divide-y divide-white/5 overflow-y-auto rounded-2xl border border-white/10 bg-[#0B0713]/75">
+                    <div className="mt-3 max-h-[380px] divide-y divide-white/5 overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#07090E]/75">
                       {participantsPage.items.length === 0 ? (
                         <div className="p-6 text-center text-sm text-slate-500">
                           No participants found.
@@ -1055,7 +1055,7 @@ export default function AdminDashboard({
                 </section>
 
                 {/* Spin History Log */}
-                <section className="rounded-3xl border border-white/10 bg-[#140E22] p-5 sm:p-6">
+                <section className="rounded-3xl border border-white/[0.08] bg-[#101521] p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
@@ -1082,14 +1082,14 @@ export default function AdminDashboard({
 
                   <div className="mt-4 max-h-[540px] space-y-2.5 overflow-y-auto">
                     {history.length === 0 ? (
-                      <div className="rounded-2xl border border-white/5 bg-[#0B0713]/60 p-6 text-center text-xs text-slate-500">
+                      <div className="rounded-2xl border border-white/5 bg-[#07090E]/60 p-6 text-center text-xs text-slate-500">
                         No spins recorded yet.
                       </div>
                     ) : (
                       history.map((entry) => (
                         <div
                           key={entry.id}
-                          className="rounded-2xl border border-white/10 bg-[#0B0713]/75 px-3.5 py-2.5"
+                          className="rounded-2xl border border-white/[0.08] bg-[#07090E]/75 px-3.5 py-2.5"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="truncate text-sm font-bold text-amber-300">

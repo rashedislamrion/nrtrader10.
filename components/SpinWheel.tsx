@@ -20,9 +20,9 @@ interface SpinResponse {
 }
 
 const SLICE_PALETTE = [
-  { bg: "#160F29", text: "#FDE68A" }, // Deep obsidian-plum + soft gold
-  { bg: "#0E2E26", text: "#F8FAFC" }, // Rich emerald-slate + crisp white
-  { bg: "#2E1E09", text: "#FCD34D" }, // Warm dark bronze-gold + gold
+  { bg: "#0B0F19", text: "#FEF08A" }, // Matte obsidian-graphite + champagne gold
+  { bg: "#0F172A", text: "#F8FAFC" }, // Deep slate-blue + crisp white
+  { bg: "#2B1B07", text: "#FCD34D" }, // Warm dark bronze-gold + gold
 ];
 
 function getSliceColors(index: number, total: number) {
@@ -186,7 +186,7 @@ export default function SpinWheel({
       // Inner dark bezel line
       ctx.beginPath();
       ctx.arc(cx, cy, wheelRadius + 1, 0, Math.PI * 2);
-      ctx.strokeStyle = "#0B0713";
+      ctx.strokeStyle = "#07090E";
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -292,7 +292,7 @@ export default function SpinWheel({
     const w = (canvas.width = window.innerWidth);
     const h = (canvas.height = window.innerHeight);
 
-    const colors = ["#F59E0B", "#FDE68A", "#EC4899", "#10B981", "#FFFFFF"];
+    const colors = ["#FACC15", "#F59E0B", "#FEF08A", "#38BDF8", "#FFFFFF"];
     const particles = Array.from({ length: 85 }, () => ({
       x: w * 0.5 + (Math.random() - 0.5) * 140,
       y: h * 0.45 + (Math.random() - 0.5) * 60,
@@ -453,7 +453,7 @@ export default function SpinWheel({
   return (
     <section
       aria-label="Spin the Wheel"
-      className="mx-auto mt-8 w-full max-w-2xl rounded-3xl border border-amber-500/20 bg-[#140E22]/85 p-5 shadow-[0_24px_80px_-20px_rgba(245,158,11,0.18)] backdrop-blur-md sm:mt-10 sm:p-7"
+      className="mx-auto mt-8 w-full max-w-2xl rounded-3xl border border-amber-400/25 bg-[#101521]/95 p-5 shadow-[0_24px_80px_-20px_rgba(245,158,11,0.16)] backdrop-blur-md sm:mt-10 sm:p-7"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-300 sm:text-sm">
@@ -517,7 +517,7 @@ export default function SpinWheel({
             disabled={isSpinning || sliceNames.length === 0}
             aria-label="Spin the wheel"
             style={{ width: hubPx, height: hubPx }}
-            className="group absolute z-10 flex cursor-pointer items-end justify-center overflow-hidden rounded-full border-[3px] border-amber-300 bg-[#0B0713] shadow-[0_6px_22px_rgba(0,0,0,0.75)] transition-transform duration-150 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-75"
+            className="group absolute z-10 flex cursor-pointer items-end justify-center overflow-hidden rounded-full border-[3px] border-amber-300 bg-[#07090E] shadow-[0_6px_22px_rgba(0,0,0,0.75)] transition-transform duration-150 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-75"
           >
             <Image
               src="/logo.png"
@@ -526,7 +526,7 @@ export default function SpinWheel({
               sizes="140px"
               className="object-cover"
             />
-            <span className="relative z-10 mb-1 rounded-full bg-[#0B0713]/85 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/40 backdrop-blur-xs">
+            <span className="relative z-10 mb-1 rounded-full bg-[#07090E]/85 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/40 backdrop-blur-xs">
               {isSpinning ? "..." : "SPIN"}
             </span>
           </button>
@@ -539,7 +539,7 @@ export default function SpinWheel({
           type="button"
           onClick={handleSpin}
           disabled={isSpinning || sliceNames.length === 0}
-          className="inline-flex min-h-[48px] w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EC4899] px-7 py-3 text-base font-bold text-[#0B0713] shadow-[0_10px_30px_-8px_rgba(245,158,11,0.55)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[48px] w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FACC15] via-[#F59E0B] to-[#D97706] px-7 py-3 text-base font-bold text-[#07090E] shadow-[0_10px_30px_-8px_rgba(245,158,11,0.45)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Sparkles className="h-4 w-4" />
           <span>{isSpinning ? "হুইল ঘুরছে..." : "স্পিন করুন"}</span>
@@ -566,7 +566,7 @@ export default function SpinWheel({
               placeholder="আপনার নাম লিখুন..."
               maxLength={60}
               disabled={isAdding || isSpinning}
-              className="min-h-[46px] flex-1 rounded-xl border border-white/15 bg-[#0B0713]/90 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+              className="min-h-[46px] flex-1 rounded-xl border border-white/15 bg-[#07090E]/90 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
             />
             <button
               type="submit"
@@ -604,7 +604,7 @@ export default function SpinWheel({
             ref={confettiCanvasRef}
             className="pointer-events-none fixed inset-0 z-0"
           />
-          <div className="animate-modal-pop relative z-10 w-full max-w-md rounded-3xl border border-amber-400/35 bg-[#140E22] p-6 text-center shadow-[0_25px_80px_-15px_rgba(245,158,11,0.45)] sm:p-8">
+          <div className="animate-modal-pop relative z-10 w-full max-w-md rounded-3xl border border-amber-400/35 bg-[#101521] p-6 text-center shadow-[0_25px_80px_-15px_rgba(245,158,11,0.35)] sm:p-8">
             <button
               type="button"
               onClick={() => setWinner(null)}
@@ -621,7 +621,7 @@ export default function SpinWheel({
             <p className="text-sm font-semibold tracking-wide text-amber-300">
               🎉 অভিনন্দন! আজকের বিজয়ী
             </p>
-            <h3 className="mt-2 break-words bg-gradient-to-r from-[#F59E0B] via-[#FDE68A] to-[#EC4899] bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
+            <h3 className="mt-2 break-words bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
               {winner}
             </h3>
             <p className="mt-3 text-sm text-slate-300">
@@ -631,7 +631,7 @@ export default function SpinWheel({
             <button
               type="button"
               onClick={() => setWinner(null)}
-              className="mt-6 inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EC4899] px-6 py-2.5 text-sm font-bold text-[#0B0713] transition hover:brightness-110 active:scale-[0.98]"
+              className="mt-6 inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#FACC15] via-[#F59E0B] to-[#D97706] px-6 py-2.5 text-sm font-bold text-[#07090E] transition hover:brightness-110 active:scale-[0.98]"
             >
               ঠিক আছে
             </button>
